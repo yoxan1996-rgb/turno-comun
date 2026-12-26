@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="es">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self' data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<title>Turno Común</title>
+<link rel="stylesheet" href="style.css">
+<main>
+  <header><div><small>Reloj mundial</small><h1>Turno Común</h1><p>Encuentra horarios de reunión entre ciudades con cambios de horario de verano. Funciona sin conexión.</p></div><div class="mark" aria-hidden="true">◷</div></header>
+  <div class="layout">
+    <section><h2>Horarios locales</h2><div class="row"><label>Fecha en la primera ciudad<input type="date" id="date"></label><label>Duración<select id="length"><option>30 min</option><option selected>60 min</option><option>90 min</option></select></label></div>
+<div id="cities"></div><div class="actions"><button id="more">+ Ciudad</button><button class="primary" id="go">Buscar coincidencias</button></div><p class="error" id="error" role="alert"></p></section>
+    <article><h2>Opciones para el equipo</h2><div id="out" aria-live="polite"></div><div class="actions"><button id="copy" hidden>Copiar resumen</button></div></article>
+  </div>
+  <footer>Procesamiento local · Sin cuentas ni rastreadores</footer>
+</main>
+<script src="core.js"></script>
+<script src="app.js"></script>
+</html>

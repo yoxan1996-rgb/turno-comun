@@ -1,0 +1,16 @@
+const test=require('node:test')
+const assert=require('node:assert/strict')
+const {overlap}=require('./core')
+const city=zone=>({zone,start:'09:00',end:'10:00'})
+test('una hora exacta y límite inclusivo',()=>assert.equal(overlap('2026-01-02',60,[city('UTC')]).length,1))
+test('horario de verano',()=>{
+  const first=date=>overlap(date,60,[city('Europe/Madrid')])[0].utc.slice(11,16)
+  assert.equal(first('2026-01-05'),'08:00')
+  assert.equal(first('2026-07-05'),'07:00')
+})
+test('sin cruce',()=>assert.equal(overlap('2026-01-02',30,[city('UTC'),city('Asia/Tokyo')]).length,0))
+test('muestra el cambio de fecha',()=>{
+ const slots=overlap('2026-01-02',60,[city('Asia/Tokyo'),{zone:'America/Los_Angeles',start:'16:00',end:'17:00'}])
+ assert.equal(slots[0].local[1].date,'2026-01-01')
+})
+test('rechaza intervalos vacíos',()=>assert.throws(()=>overlap('2026-01-01',60,[{...city('UTC'),end:'08:00'}])))
